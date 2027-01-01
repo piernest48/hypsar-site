@@ -192,11 +192,13 @@ function contours(seed, w = 400, h = 300) { // static topographic rings for card
 }
 
 /* ------------------------------------------------------------ language */
-let lang = localStorage.getItem('hypsar-lang') || ((navigator.language || 'en').toLowerCase().startsWith('pl') ? 'pl' : 'en');
+const urlLang = new URLSearchParams(location.search).get('lang');
+let lang = (urlLang === 'pl' || urlLang === 'en' ? urlLang : null) || localStorage.getItem('hypsar-lang') || ((navigator.language || 'en').toLowerCase().startsWith('pl') ? 'pl' : 'en');
 const t = k => (T[lang] && T[lang][k]) ?? T.en[k] ?? k;
 
 function applyLang() {
   root.lang = lang;
+  root.classList.add('lang-ready');
   document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
   document.querySelectorAll('[data-shot]').forEach(img => { img.src = `${BASE}img/app/${lang}-${img.dataset.shot}.webp`; });
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
